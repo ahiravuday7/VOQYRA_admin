@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+
 function App() {
   return (
     <main className="min-h-screen bg-admin-bg text-ink">
@@ -18,12 +20,12 @@ function App() {
             </p>
           </div>
 
-          <button
+          <Button
             type="button"
-            className="self-start rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white transition-transform duration-300 ease-brand hover:-translate-y-0.5"
+            className="h-auto self-start rounded-md px-5 py-3 text-sm font-semibold transition-transform duration-300 ease-brand hover:-translate-y-0.5"
           >
             View storefront
-          </button>
+          </Button>
         </header>
 
         <section aria-labelledby="overview-heading">
