@@ -1,11 +1,28 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { MemoryRouter } from "react-router-dom";
+
+import { useAuthStore } from "@/features/auth/store/auth-store";
 
 import App from "./App";
 
 describe("Admin App", () => {
-  it("renders the VOQYRA admin design-system foundation", () => {
-    render(<App />);
+  beforeEach(() => {
+    useAuthStore.setState({
+      user: {
+        id: "admin-test-user",
+        role: "ADMIN",
+      },
+      isAuthenticated: true,
+    });
+  });
+
+  it("renders the VOQYRA admin dashboard", () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>,
+    );
 
     expect(
       screen.getByRole("heading", {
