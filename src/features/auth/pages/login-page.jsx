@@ -12,6 +12,7 @@ import { loginSchema } from "@/features/auth/schemas/login-schema";
 function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const adminAccessRequired = location.state?.reason === "admin-access-required";
   const loginMutation = useLogin();
 
   const {
@@ -50,6 +51,15 @@ function LoginPage() {
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Sign in to manage commerce operations.
         </p>
+
+        {adminAccessRequired && (
+          <div
+            role="alert"
+            className="mt-6 rounded-md border border-danger/20 bg-danger/5 px-4 py-3 text-sm leading-6 text-danger"
+          >
+            This workspace is available only to administrator accounts.
+          </div>
+        )}
 
         <form className="mt-8 space-y-5" onSubmit={handleSubmit(onSubmit)}>
           <div className="space-y-2">

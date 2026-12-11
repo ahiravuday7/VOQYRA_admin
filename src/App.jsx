@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { LoginPage } from "@/features/auth/pages/login-page";
-import { ProtectedRoute } from "@/features/auth/components/protected-route";
+import { AdminRoute } from "@/app/router/admin-route";
 import { DashboardPage } from "@/features/dashboard/pages/dashboard-page";
 
 function App() {
@@ -9,7 +9,7 @@ function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
 
-      <Route element={<ProtectedRoute />}>
+      <Route element={<AdminRoute />}>
         <Route path="/" element={<DashboardPage />} />
       </Route>
 

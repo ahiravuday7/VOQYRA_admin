@@ -11,7 +11,7 @@ describe("Admin App", () => {
     useAuthStore.setState({
       user: {
         id: "admin-test-user",
-        role: "ADMIN",
+        role: "admin",
       },
       isAuthenticated: true,
     });
