@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { AdminTableSystemPreview } from "@/features/dashboard/components/admin-table-system-preview";
 
 function DashboardPage() {
   return (
@@ -26,7 +27,6 @@ function DashboardPage() {
           View storefront
         </Button>
       </header>
-
       <section aria-labelledby="overview-heading">
         <div className="mb-5 flex items-center justify-between">
           <div>
@@ -76,7 +76,6 @@ function DashboardPage() {
           </article>
         </div>
       </section>
-
       <section
         aria-labelledby="workspace-heading"
         className="mt-10 grid gap-5 lg:grid-cols-[1.4fr_1fr]"
@@ -168,6 +167,7 @@ function DashboardPage() {
           </div>
         </article>
       </section>
+      <AdminTableSystemPreview />;
     </>
   );
 }
