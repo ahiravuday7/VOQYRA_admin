@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
@@ -11,6 +12,9 @@ describe("Admin App", () => {
     useAuthStore.setState({
       user: {
         id: "admin-test-user",
+        firstName: "Uday",
+        lastName: "Ahirav",
+        email: "uday@example.com",
         role: "admin",
       },
       isAuthenticated: true,
@@ -18,10 +22,23 @@ describe("Admin App", () => {
   });
 
   it("renders the VOQYRA admin dashboard", () => {
+    const queryClient = new QueryClient({
+      defaultOptions: {
+        queries: {
+          retry: false,
+        },
+        mutations: {
+          retry: false,
+        },
+      },
+    });
+
     render(
-      <MemoryRouter initialEntries={["/"]}>
-        <App />
-      </MemoryRouter>,
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={["/"]}>
+          <App />
+        </MemoryRouter>
+      </QueryClientProvider>,
     );
 
     expect(
@@ -45,6 +62,18 @@ describe("Admin App", () => {
     expect(
       screen.getByRole("button", {
         name: "View storefront",
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("navigation", {
+        name: "Primary navigation",
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("button", {
+        name: "Admin account",
       }),
     ).toBeInTheDocument();
   });
