@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
-import { MemoryRouter } from "react-router-dom";
 
 import { useAuthStore } from "@/features/auth/store/auth-store";
 
@@ -35,9 +34,7 @@ describe("Admin App", () => {
 
     render(
       <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={["/"]}>
-          <App />
-        </MemoryRouter>
+        <App />
       </QueryClientProvider>,
     );
 

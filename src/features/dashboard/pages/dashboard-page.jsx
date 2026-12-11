@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { AdminTableSystemPreview } from "@/features/dashboard/components/admin-table-system-preview";
+import { AdminFormSystemPreview } from "@/features/dashboard/components/admin-form-system-preview";
 
 function DashboardPage() {
   return (
@@ -167,7 +168,8 @@ function DashboardPage() {
           </div>
         </article>
       </section>
-      <AdminTableSystemPreview />;
+      <AdminTableSystemPreview />
+      <AdminFormSystemPreview />
     </>
   );
 }
