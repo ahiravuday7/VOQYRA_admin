@@ -16,6 +16,8 @@ function AdminConfirmDialog({
   confirmLabel = "Discard changes",
   cancelLabel = "Keep editing",
   onConfirm,
+  isConfirming = false,
+  confirmingLabel = "Working...",
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -31,8 +33,8 @@ function AdminConfirmDialog({
             {cancelLabel}
           </Button>
 
-          <Button type="button" variant="destructive" onClick={onConfirm}>
-            {confirmLabel}
+          <Button type="button" variant="destructive" onClick={onConfirm} disabled={isConfirming}>
+            {isConfirming ? confirmingLabel : confirmLabel}
           </Button>
         </DialogFooter>
       </DialogContent>

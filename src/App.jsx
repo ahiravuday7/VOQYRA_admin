@@ -4,6 +4,7 @@ import { AdminRoute } from "@/app/router/admin-route";
 import { AdminLayout } from "@/components/layout/admin-layout";
 import { LoginPage } from "@/features/auth/pages/login-page";
 import { DashboardPage } from "@/features/dashboard/pages/dashboard-page";
+import { CategoriesPage } from "@/features/categories/pages/categories-page";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <DashboardPage />,
+          },
+          {
+            path: "categories",
+            element: <CategoriesPage />,
           },
         ],
       },

@@ -37,7 +37,7 @@ const adminNavigation = [
         label: "Categories",
         path: "/categories",
         icon: FolderTree,
-        enabled: false,
+        enabled: true,
       },
       {
         label: "Brands",
