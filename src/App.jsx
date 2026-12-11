@@ -5,6 +5,7 @@ import { AdminLayout } from "@/components/layout/admin-layout";
 import { LoginPage } from "@/features/auth/pages/login-page";
 import { DashboardPage } from "@/features/dashboard/pages/dashboard-page";
 import { CategoriesPage } from "@/features/categories/pages/categories-page";
+import { BrandsPage } from "@/features/brands/pages/brands-page";
 
 const router = createBrowserRouter([
   {
@@ -24,6 +25,10 @@ const router = createBrowserRouter([
           {
             path: "categories",
             element: <CategoriesPage />,
+          },
+          {
+            path: "brands",
+            element: <BrandsPage />,
           },
         ],
       },

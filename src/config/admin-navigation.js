@@ -43,7 +43,7 @@ const adminNavigation = [
         label: "Brands",
         path: "/brands",
         icon: Tags,
-        enabled: false,
+        enabled: true,
       },
       {
         label: "Collections",
